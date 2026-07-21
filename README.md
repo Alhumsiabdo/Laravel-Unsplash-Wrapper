@@ -7,7 +7,16 @@
 [![Total Downloads](https://img.shields.io/packagist/dt/shweshi/Laravel-Unsplash-Wrapper.svg?style=flat-square)](https://packagist.org/packages/shweshi/Laravel-Unsplash-Wrapper)
 [![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2Fshweshi%2FLaravel-Unsplash-Wrapper.svg?type=shield)](https://app.fossa.io/projects/git%2Bgithub.com%2Fshweshi%2FLaravel-Unsplash-Wrapper?ref=badge_shield)
 
-**A Laravel wrapper for Unsplash.**
+**A Laravel wrapper for Unsplash - Version 7.x+**
+
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/shweshi/Laravel-Unsplash-Wrapper.svg?style=flat-square)](https://packagist.org/packages/shweshi/Laravel-Unsplash-Wrapper)
+[![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/shweshi/Laravel-Unsplash-Wrapper/badges/quality-score.png?b=feature-laravel-support-7)](https://scrutinizer-ci.com/g/shweshi/Laravel-Unsplash-Wrapper/?branch=feature-laravel-support-7)
+[![StyleCI](https://styleci.io/repos/121030344/shield?branch=feature-laravel-support-7)](https://styleci.io/repos/121030344)
+[![Build Status](https://scrutinizer-ci.com/g/shweshi/Laravel-Unsplash-Wrapper/badges/build.png?b=feature-laravel-support-7)](https://scrutinizer-ci.com/g/shweshi/Laravel-Unsplash-Wrapper/build-status/feature-laravel-support-7)
+[![Total Downloads](https://img.shields.io/packagist/dt/shweshi/Laravel-Unsplash-Wrapper.svg?style=flat-square)](https://packagist.org/packages/shweshi/Laravel-Unsplash-Wrapper)
+[![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2Fshweshi%2FLaravel-Unsplash-Wrapper.svg?type=shield)](https://app.fossa.io/projects/git%2Bgithub.com%2Fshweshi%2FLaravel-Unsplash-Wrapper?ref=badge_shield)
+
+**A Laravel wrapper for Unsplash for Laravel 7.x and above.**
 
 ## Install
 
