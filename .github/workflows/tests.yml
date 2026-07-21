@@ -1,0 +1,43 @@
+name: PHP Tests
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        php-versions: ['7.4', '8.0', '8.1', '8.2', '8.3']
+        laravel-versions: ['7.0', '8.0', '9.0', '10.0', '11.0']
+        exclude:
+          - php-versions: '7.4'
+            laravel-versions: '11.0'
+          - php-versions: '8.3'
+            laravel-versions: '7.0'
+        include:
+          - php-versions: '8.0'
+            laravel-versions: '5.5'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-versions }}
+          extensions: curl, mbstring
+          tools: composer:v2
+
+      - name: Install Composer dependencies
+        run: |
+          composer require "laravel/framework: ^${{ matrix.laravel-versions }}" --no-interaction --no-update
+          composer install --no-interaction --no-progress
+
+      - name: Run PHPUnit
+        run: vendor/bin/phpunit --coverage-text
