@@ -7,7 +7,7 @@
 [![Total Downloads](https://img.shields.io/packagist/dt/shweshi/Laravel-Unsplash-Wrapper.svg?style=flat-square)](https://packagist.org/packages/shweshi/Laravel-Unsplash-Wrapper)
 [![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2Fshweshi%2FLaravel-Unsplash-Wrapper.svg?type=shield)](https://app.fossa.io/projects/git%2Bgithub.com%2Fshweshi%2FLaravel-Unsplash-Wrapper?ref=badge_shield)
 
-**A Laravel wrapper for Unsplash - Version 7.x+**
+# LaravelUnsplashWrapper
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/shweshi/Laravel-Unsplash-Wrapper.svg?style=flat-square)](https://packagist.org/packages/shweshi/Laravel-Unsplash-Wrapper)
 [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/shweshi/Laravel-Unsplash-Wrapper/badges/quality-score.png?b=feature-laravel-support-7)](https://scrutinizer-ci.com/g/shweshi/Laravel-Unsplash-Wrapper/?branch=feature-laravel-support-7)
@@ -16,7 +16,98 @@
 [![Total Downloads](https://img.shields.io/packagist/dt/shweshi/Laravel-Unsplash-Wrapper.svg?style=flat-square)](https://packagist.org/packages/shweshi/Laravel-Unsplash-Wrapper)
 [![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2Fshweshi%2FLaravel-Unsplash-Wrapper.svg?type=shield)](https://app.fossa.io/projects/git%2Bgithub.com%2Fshweshi%2FLaravel-Unsplash-Wrapper?ref=badge_shield)
 
-**A Laravel wrapper for Unsplash for Laravel 7.x and above.**
+**A Laravel wrapper for Unsplash.
+
+## Install
+
+Via Composer
+
+``` bash
+$ composer require shweshi/laravel-unsplash-wrapper
+```
+
+## Support
+
+Tested on Laravel 5.1+ and 6.0+ with appropriate PHP versions.
+
+## Usage
+
+See documentation for params and others at [unsplash docs](https://unsplash.com/documentation)
+
+List of methods: 
+
+### Photos
+
+``` php
+
+$photos        = UnsplashPhotos::photos([]);          // list of all photos
+$photo         = UnsplashPhotos::single($id, $params);     // single photo
+$statistics    = UnsplashPhotos::statistics($id, $params); // single photo statistics
+$downloadUrl   = UnsplashPhotos::download($id, $params);   // single photo download link
+$curatedPhotos = UnsplashPhotos::curated($params);         // list of curated photos
+$randomPhoto   = UnsplashPhotos::random($params);          // random photo
+```
+
+### Users
+
+``` php
+use UnsplashUsers;
+
+$user         = UnsplashUsers::profile($username, $params);      // single user
+$portfolio    = UnsplashUsers::portfolio($username);             // single user's portfolio
+$photos       = UnsplashUsers::photos($username, $params);       // single user's photos
+$likes        = UnsplashUsers::likes($username, $params);        // single user's likes
+$collections  = UnsplashUsers::collections($username, $params);  // single user's collections
+$statistics   = UnsplashUsers::statistics($username, $params);   // single user's statistics
+```
+
+### Collections
+
+``` php
+use UnsplashCollections;
+
+$collections  = UnsplashCollections::collections($params);   // list of all collections
+$collection   = UnsplashCollections::single($id, $params);    // single collection
+$photos       = UnsplashCollections::photos($id, $params);    // collection photos
+$statistics   = UnsplashCollections::statistics($id, $params); // single collection statistics
+$collections = UnsplashCollections::curated($params);        // list of curated collections
+$collections  = UnsplashCollections::related($id, $params);   // list of related collections
+$collections  = UnsplashCollections::featured($params);       // list of featured collections
+```
+
+### Search
+
+``` php
+use UnsplashSearch;
+
+$photos     = UnsplashSearch::photos($query, $params);
+$collection = UnsplashSearch::collections($query, $params);
+$user       = UnsplashSearch::users($query, $params);
+```
+
+### Example
+
+`echo UnsplashPhotos::photos(['page' => 1, 'order_by' => 'oldest']);`
+
+will get you something like
+```json
+ixlib=rb-0.3.5\u0026q=80\u0026fm=jpg\u0026crop=faces\u0026cs=tinysrgb\u0026fit=crop\u0026h=64\u0026w=64\u0026s=4ddd6656ddd74206872f45c033371087","large":"https://images.unsplash.com/profile-1441298310363-3eb4b1feb829?
+.....
+```
+
+which you will need to format
+
+## Contributing
+
+Please see [CONTRIBUTING](CONTRIBUTING.md) and [CODE OF CONDUCT](CODE_OF_CONDUCT.md) for details.
+
+## License
+[![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2Fshweshi%2FLaravel-Unsplash-Wrapper.svg?type=large)](https://app.fossa.io/projects/git%2Bgithub.com%2Fshweshi%2FLaravel-Unsplash-Wrapper?ref=badge_large)
+
+## Support
+<a href="https://www.buymeacoffee.com/shashi" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/default-orange.png" alt="Buy Me A Coffee" height="41" width="174"></a>
+
+## Happy Coding!
 
 ## Install
 
